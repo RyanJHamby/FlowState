@@ -36,7 +36,7 @@ is `flowstate`. The unrelated `flowstate` project on PyPI is a different package
 
 ## Problem
 
-Every quantitative trading firm builds the same internal infrastructure: join heterogeneous market data streams — trades, quotes, bars, signals — into point-in-time correct feature matrices for model training and backtesting. The requirements are always the same:
+Every quantitative trading firm builds the same internal infrastructure: join heterogeneous market data streams (trades, quotes, bars, signals) into point-in-time correct feature matrices for model training and backtesting. The requirements are always the same:
 
 - **No look-ahead bias.** A trade at time `T` must only see quotes at time `<= T`. Violating this invalidates every backtest downstream.
 - **Nanosecond precision.** Microsecond timestamps lose ordering information in high-frequency data. Timestamps are `int64` nanoseconds, not floats.
@@ -44,7 +44,7 @@ Every quantitative trading firm builds the same internal infrastructure: join he
 - **Streaming and batch.** Research needs batch replay over historical data. Production needs incremental alignment on live feeds with watermark semantics.
 - **GPU-ready tensors.** The output goes into PyTorch or JAX. Every CPU copy between alignment and the GPU is wasted latency.
 
-FlowState solves this pipeline end-to-end: partitioned storage with three-level pruning, Rust-accelerated temporal joins, streaming watermark alignment, and GPU-direct data feeding — all connected through Apache Arrow zero-copy.
+FlowState solves this pipeline end-to-end: partitioned storage with three-level pruning, Rust-accelerated temporal joins, streaming watermark alignment, and GPU-direct data feeding, all connected through Apache Arrow zero-copy.
 
 ## Architecture
 
@@ -318,11 +318,11 @@ pip install -e ".[gpu]"
 python -m pytest tests/ -v
 ```
 
-The Rust kernel is a transparent accelerator. If `flowstate_core` is not importable, all operations fall back to a pure Python implementation using NumPy and bisect — same API, same correctness guarantees, lower throughput.
+The Rust kernel is a transparent accelerator. If `flowstate_core` is not importable, all operations fall back to a pure Python implementation using NumPy and bisect: same API, same correctness guarantees, lower throughput.
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE) for details.
+Apache License 2.0. See [LICENSE](LICENSE) for details.
 
 ## How this was built
 
